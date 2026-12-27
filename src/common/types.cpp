@@ -180,7 +180,8 @@ bool Ip6Prefix::operator!=(const Ip6Prefix &aOther) const
 
 void Ip6Prefix::Set(const otIp6Prefix &aPrefix)
 {
-    memcpy(reinterpret_cast<void *>(this), &aPrefix, sizeof(*this));
+    static_assert(sizeof(aPrefix) <= sizeof(*this), "otIp6Prefix exceeds Ip6Prefix");
+    memcpy(reinterpret_cast<void *>(this), &aPrefix, sizeof(aPrefix));
 }
 
 std::string Ip6Prefix::ToString() const
